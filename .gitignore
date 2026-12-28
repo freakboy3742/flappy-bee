@@ -1,0 +1,6 @@
+__pycache__
+*.dist-info/
+.vscode
+build
+logs
+venv

@@ -1,19 +1,17 @@
-#! /usr/bin/env python3
-
 """Flappy Bird, implemented using Pygame."""
 
 import math
-import os
-from random import randint
+import sys
 from collections import deque
+from pathlib import Path
+from random import randint
 
 import pygame
 from pygame.locals import *
 
-
 FPS = 60
 ANIMATION_SPEED = 0.18  # pixels per millisecond
-WIN_WIDTH = 284 * 2     # BG image size: 284x512 px; tiled twice
+WIN_WIDTH = 284 * 2  # BG image size: 284x512 px; tiled twice
 WIN_HEIGHT = 512
 
 
@@ -63,7 +61,7 @@ class Bird(pygame.sprite.Sprite):
                 0. image of the bird with its wing pointing upward
                 1. image of the bird with its wing pointing downward
         """
-        super(Bird, self).__init__()
+        super().__init__()
         self.x, self.y = x, y
         self.msec_to_climb = msec_to_climb
         self._img_wingup, self._img_wingdown = images
@@ -86,9 +84,12 @@ class Bird(pygame.sprite.Sprite):
             last called.
         """
         if self.msec_to_climb > 0:
-            frac_climb_done = 1 - self.msec_to_climb/Bird.CLIMB_DURATION
-            self.y -= (Bird.CLIMB_SPEED * frames_to_msec(delta_frames) *
-                       (1 - math.cos(frac_climb_done * math.pi)))
+            frac_climb_done = 1 - self.msec_to_climb / Bird.CLIMB_DURATION
+            self.y -= (
+                Bird.CLIMB_SPEED
+                * frames_to_msec(delta_frames)
+                * (1 - math.cos(frac_climb_done * math.pi))
+            )
             self.msec_to_climb -= frames_to_msec(delta_frames)
         else:
             self.y += Bird.SINK_SPEED * frames_to_msec(delta_frames)
@@ -172,20 +173,22 @@ class PipePair(pygame.sprite.Sprite):
         self.score_counted = False
 
         self.image = pygame.Surface((PipePair.WIDTH, WIN_HEIGHT), SRCALPHA)
-        self.image.convert()   # speeds up blitting
+        self.image.convert()  # speeds up blitting
         self.image.fill((0, 0, 0, 0))
         total_pipe_body_pieces = int(
-            (WIN_HEIGHT -                  # fill window from top to bottom
-             3 * Bird.HEIGHT -             # make room for bird to fit through
-             3 * PipePair.PIECE_HEIGHT) /  # 2 end pieces + 1 body piece
-            PipePair.PIECE_HEIGHT          # to get number of pipe pieces
+            (
+                WIN_HEIGHT  # fill window from top to bottom
+                - 3 * Bird.HEIGHT  # make room for bird to fit through
+                - 3 * PipePair.PIECE_HEIGHT
+            )  # 2 end pieces + 1 body piece
+            / PipePair.PIECE_HEIGHT  # to get number of pipe pieces
         )
         self.bottom_pieces = randint(1, total_pipe_body_pieces)
         self.top_pieces = total_pipe_body_pieces - self.bottom_pieces
 
         # bottom pipe
         for i in range(1, self.bottom_pieces + 1):
-            piece_pos = (0, WIN_HEIGHT - i*PipePair.PIECE_HEIGHT)
+            piece_pos = (0, WIN_HEIGHT - i * PipePair.PIECE_HEIGHT)
             self.image.blit(pipe_body_img, piece_pos)
         bottom_pipe_end_y = WIN_HEIGHT - self.bottom_height_px
         bottom_end_piece_pos = (0, bottom_pipe_end_y - PipePair.PIECE_HEIGHT)
@@ -248,10 +251,10 @@ def load_images():
 
     The returned dict has the following keys:
     background: The game's background image.
-    bird-wingup: An image of the bird with its wing pointing upward.
-        Use this and bird-wingdown to create a flapping bird.
-    bird-wingdown: An image of the bird with its wing pointing downward.
-        Use this and bird-wingup to create a flapping bird.
+    brutus-wingup: An image of the bird with its wing pointing upward.
+        Use this and brutus-wingdown to create a flapping bird.
+    brutus-wingdown: An image of the bird with its wing pointing downward.
+        Use this and brutus-wingup to create a flapping bird.
     pipe-end: An image of a pipe's end piece (the slightly wider bit).
         Use this and pipe-body to make pipes.
     pipe-body: An image of a slice of a pipe's body.  Use this and
@@ -269,22 +272,20 @@ def load_images():
         img_file_name: The file name (including its extension, e.g.
             '.png') of the required image, without a file path.
         """
-        # Look for images relative to this script, so we don't have to "cd" to
-        # the script's directory before running it.
-        # See also: https://github.com/TimoWilken/flappy-bird-pygame/pull/3
-        file_name = os.path.join(os.path.dirname(__file__),
-                                 'images', img_file_name)
+        file_name = Path(__file__).parent / "images" / img_file_name
         img = pygame.image.load(file_name)
         img.convert()
         return img
 
-    return {'background': load_image('background.png'),
-            'pipe-end': load_image('pipe_end.png'),
-            'pipe-body': load_image('pipe_body.png'),
-            # images for animating the flapping bird -- animated GIFs are
-            # not supported in pygame
-            'bird-wingup': load_image('bird_wing_up.png'),
-            'bird-wingdown': load_image('bird_wing_down.png')}
+    return {
+        "background": load_image("background.png"),
+        "pipe-end": load_image("pipe-end.png"),
+        "pipe-body": load_image("pipe-body.png"),
+        # images for animating the flapping bird -- animated GIFs are
+        # not supported in pygame
+        "brutus-wingup": load_image("brutus-wingup.png"),
+        "brutus-wingdown": load_image("brutus-wingdown.png"),
+    }
 
 
 def frames_to_msec(frames, fps=FPS):
@@ -313,11 +314,15 @@ def main():
     If someone executes this module (instead of importing it, for
     example), this function is called.
     """
-
+    global WIN_WIDTH, WIN_HEIGHT
     pygame.init()
 
-    display_surface = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
-    pygame.display.set_caption('Pygame Flappy Bird')
+    if sys.platform in {"android", "ios"}:
+        display_surface = pygame.display.set_mode((0, 0))
+        WIN_WIDTH, WIN_HEIGHT = screen.get_size()
+    else:
+        display_surface = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
+    pygame.display.set_caption("Flappy Bee")
 
     clock = pygame.time.Clock()
     score_font = pygame.font.SysFont(None, 32, bold=True)  # default font
@@ -325,8 +330,12 @@ def main():
 
     # the bird stays in the same x position, so bird.x is a constant
     # center bird on screen
-    bird = Bird(50, int(WIN_HEIGHT/2 - Bird.HEIGHT/2), 2,
-                (images['bird-wingup'], images['bird-wingdown']))
+    bird = Bird(
+        50,
+        int(WIN_HEIGHT / 2 - Bird.HEIGHT / 2),
+        2,
+        (images["brutus-wingup"], images["brutus-wingdown"]),
+    )
 
     pipes = deque()
 
@@ -339,7 +348,7 @@ def main():
         # Handle this 'manually'.  If we used pygame.time.set_timer(),
         # pipe addition would be messed up when paused.
         if not (paused or frame_clock % msec_to_frames(PipePair.ADD_INTERVAL)):
-            pp = PipePair(images['pipe-end'], images['pipe-body'])
+            pp = PipePair(images["pipe-end"], images["pipe-body"])
             pipes.append(pp)
 
         for e in pygame.event.get():
@@ -348,8 +357,9 @@ def main():
                 break
             elif e.type == KEYUP and e.key in (K_PAUSE, K_p):
                 paused = not paused
-            elif e.type == MOUSEBUTTONUP or (e.type == KEYUP and
-                    e.key in (K_UP, K_RETURN, K_SPACE)):
+            elif e.type == MOUSEBUTTONUP or (
+                e.type == KEYUP and e.key in (K_UP, K_RETURN, K_SPACE)
+            ):
                 bird.msec_to_climb = Bird.CLIMB_DURATION
 
         if paused:
@@ -361,7 +371,7 @@ def main():
             done = True
 
         for x in (0, WIN_WIDTH / 2):
-            display_surface.blit(images['background'], (x, 0))
+            display_surface.blit(images["background"], (x, 0))
 
         while pipes and not pipes[0].visible:
             pipes.popleft()
@@ -380,16 +390,59 @@ def main():
                 p.score_counted = True
 
         score_surface = score_font.render(str(score), True, (255, 255, 255))
-        score_x = WIN_WIDTH/2 - score_surface.get_width()/2
+        score_x = WIN_WIDTH / 2 - score_surface.get_width() / 2
         display_surface.blit(score_surface, (score_x, PipePair.PIECE_HEIGHT))
 
         pygame.display.flip()
         frame_clock += 1
-    print('Game over! Score: %i' % score)
+    print("Game over! Score: %i" % score)
     pygame.quit()
 
 
-if __name__ == '__main__':
-    # If this module had been imported, __name__ would be 'flappybird'.
-    # It was executed (e.g. by double-clicking the file), so call main.
-    main()
+# """
+# Flappy Bird, but with bees.
+# """
+
+# import importlib.metadata
+# import os
+# import sys
+
+# import pygame
+
+
+# SCREEN_WIDTH, SCREEN_HEIGHT = 800, 600
+# BGCOLOR = (255, 255, 255)
+
+
+# def main():
+#     # Linux desktop environments use an app's .desktop file to integrate the app
+#     # in to their application menus. The .desktop file of this app will include
+#     # the StartupWMClass key, set to app's formal name. This helps associate the
+#     # app's windows to its menu item.
+#     #
+#     # For association to work, any windows of the app must have WMCLASS property
+#     # set to match the value set in app's desktop file. For pygame_ce, this is
+#     # set using the SDL_VIDEO_X11_WMCLASS environment variable.
+
+#     # Find the name of the module that was used to start the app
+#     app_module = sys.modules["__main__"].__package__
+#     # Retrieve the app's metadata
+#     metadata = importlib.metadata.metadata(app_module)
+
+#     os.environ["SDL_VIDEO_X11_WMCLASS"] = metadata["Formal-Name"]
+
+#     pygame.init()
+#     pygame.display.set_caption(metadata["Formal-Name"])
+#     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+#     running = True
+#     while running:
+#         for event in pygame.event.get():
+#             if event.type == pygame.QUIT:
+#                 running = False
+#                 break
+
+#         screen.fill(BGCOLOR)
+#         pygame.display.flip()
+
+#     pygame.quit()

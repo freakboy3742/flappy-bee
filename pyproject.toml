@@ -1,0 +1,96 @@
+# This project was generated with 0.4.8 using template: https://github.com/beeware/briefcase-template @ v0.4.8
+[tool.briefcase]
+project_name = "flappybee"
+bundle = "org.beeware"
+version = "0.0.1"
+url = "https://beeware.org/flappybee"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Russell Keith-Magee", email = "russell@keith-magee.com"},
+]
+
+[tool.briefcase.app.flappybee]
+formal_name = "Flappy Bee"
+description = "Flappy Bird, but with bees."
+long_description = """More details about the app should go here.
+"""
+sources = [
+    "src/flappybee",
+]
+test_sources = [
+    "tests",
+]
+
+requires = [
+    "pygame-ce",
+]
+requirement_installer_args = [
+    "--pre",
+    "-f", "../mobile-forge/pygame-ce/wheelhouse",
+]
+
+[tool.briefcase.app.flappybee.macOS]
+universal_build = true
+requires = [
+    "std-nslog~=2.0.0; python_version < '3.14'",
+]
+
+[tool.briefcase.app.flappybee.linux]
+requires = [
+]
+
+[tool.briefcase.app.flappybee.linux.system.debian]
+system_requires = [
+]
+
+system_runtime_requires = [
+]
+
+[tool.briefcase.app.flappybee.linux.system.rhel]
+system_requires = [
+]
+
+system_runtime_requires = [
+]
+
+[tool.briefcase.app.flappybee.linux.system.suse]
+system_requires = [
+]
+
+system_runtime_requires = [
+]
+
+[tool.briefcase.app.flappybee.linux.system.arch]
+system_requires = [
+]
+
+system_runtime_requires = [
+]
+
+[tool.briefcase.app.flappybee.linux.appimage]
+supported = false
+
+[tool.briefcase.app.flappybee.linux.flatpak]
+flatpak_runtime = "org.freedesktop.Platform"
+flatpak_runtime_version = "26.08"
+flatpak_sdk = "org.freedesktop.Sdk"
+
+[tool.briefcase.app.flappybee.windows]
+requires = [
+]
+
+# Mobile deployments
+[tool.briefcase.app.flappybee.iOS]
+requires = [
+]
+template_branch = "pygame-ce"
+
+[tool.briefcase.app.flappybee.android]
+requires = [
+]
+template_branch = "pygame-ce"
+
+# Web deployments
+[tool.briefcase.app.flappybee.web]
+supported = false
