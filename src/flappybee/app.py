@@ -318,7 +318,7 @@ def main():
 
     if sys.platform in {"android", "ios"}:
         display_surface = pygame.display.set_mode((0, 0))
-        WIN_WIDTH, WIN_HEIGHT = screen.get_size()
+        WIN_WIDTH, WIN_HEIGHT = display_surface.get_size()
     else:
         display_surface = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
     pygame.display.set_caption("Flappy Bee")

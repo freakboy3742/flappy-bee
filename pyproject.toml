@@ -27,7 +27,7 @@ requires = [
 ]
 requirement_installer_args = [
     "--pre",
-    "-f", "../mobile-forge/pygame-ce/wheelhouse",
+    "-f", "./wheels",
 ]
 
 [tool.briefcase.app.flappybee.macOS]
@@ -82,14 +82,29 @@ requires = [
 
 # Mobile deployments
 [tool.briefcase.app.flappybee.iOS]
-requires = [
-]
 template_branch = "pygame-ce"
 
-[tool.briefcase.app.flappybee.android]
 requires = [
 ]
+
+info."UISupportedInterfaceOrientations" = [
+    # "UIInterfaceOrientationPortrait",
+	"UIInterfaceOrientationLandscapeLeft",
+	"UIInterfaceOrientationLandscapeRight",
+]
+info."UISupportedInterfaceOrientations~ipad" = [
+	# "UIInterfaceOrientationPortrait",
+	# "UIInterfaceOrientationPortraitUpsideDown",
+	"UIInterfaceOrientationLandscapeLeft",
+	"UIInterfaceOrientationLandscapeRight",
+]
+
+[tool.briefcase.app.flappybee.android]
 template_branch = "pygame-ce"
+
+requires = [
+]
+screen_orientation = "sensorLandscape"
 
 # Web deployments
 [tool.briefcase.app.flappybee.web]

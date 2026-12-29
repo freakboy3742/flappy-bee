@@ -1,7 +1,9 @@
 __pycache__
 *.dist-info/
+.briefcase
 .DS_Store
 .vscode
 build
 logs
 venv
+wheels
