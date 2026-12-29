@@ -1,8 +1,8 @@
 # Flappy Bee
 
-A clone of the popular app *Flappy Bird*, using PyGame CE.
+A clone of the game *Flappy Bird*, using PyGame CE, configured for deployment with Briefcase. Briefcase supports deployment to desktop platforms (macOS, Windows, and Linux); mobile platforms (Android and iOS); and the web (Pyodide). This app has been tested on macOS, Android and iOS.
 
-This is a clone of Timo Wilken's [flappy-bird-pygame](https://github.com/TimoWilken/flappy-bird-pygame), modified to be a Briefcase project that can be deployed to iOS and Android.
+The code is based on Timo Wilken's [flappy-bird-pygame](https://github.com/TimoWilken/flappy-bird-pygame).
 
 ## Playing the game
 

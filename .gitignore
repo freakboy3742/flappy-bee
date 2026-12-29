@@ -1,5 +1,6 @@
 __pycache__
 *.dist-info/
+.DS_Store
 .vscode
 build
 logs
