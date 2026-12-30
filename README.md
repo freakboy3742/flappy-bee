@@ -9,50 +9,50 @@ The code is based on Timo Wilken's [flappy-bird-pygame](https://github.com/TimoW
 1. Create a working directory for mobile PyGame projects:
 
     ```console
-    $ mkdir pygame-mobile
-    $ cd pygame-mobile
+    mkdir pygame-mobile
+    cd pygame-mobile
     ```
 
 2. Clone the Flappy Bee repository:
 
     ```console
-    $ git clone https://github.com/freakboy3742/flappy-bee
+    git clone https://github.com/freakboy3742/flappy-bee
     ```
 
-2. Clone the `mobile-support` branch of my PyGame-CE clone.
+3. Clone the `mobile-support` branch of my PyGame-CE clone.
 
     ```console
-    $ git clone https://github.com/freakboy3742/pygame-ce@mobile-support
+    git clone -b mobile-support https://github.com/freakboy3742/pygame-ce
     ```
 
-3. Create and activate a virtual environment
+4. Create and activate a virtual environment
 
     ```console
-    $ python3.14 -m venv venv
-    $ source venv/bin/activate
+    python3.14 -m venv venv
+    source venv/bin/activate
     ```
 
-4. Install Briefcase, and perform initial builds of Flappy Bee for iOS and/or Android. These builds will fail, but they will trigger the installation of Java and the Android SDK; and they will confirm that the relevant iOS SDKs are installed.
+5. Install Briefcase, and perform initial builds of Flappy Bee for iOS and/or Android. These builds will fail, but they will trigger the installation of Java and the Android SDK; and they will confirm that the relevant iOS SDKs are installed.
 
     ```console
-    (venv) $ pip install briefcase
-    (venv) $ cd flappy-bee
-    (venv) $ briefcase build android
-    (venv) $ briefcase build iOS
+    pip install briefcase
+    cd flappy-bee
+    briefcase build android
+    briefcase build iOS
     ```
 
-5. (Android only) Export the location of Java and the Android SDK from the Briefcase cache folder. On macOS, these will be:
+6. (Android only) Export the location of Java and the Android SDK from the Briefcase cache folder. On macOS, these will be:
 
     ```console
-    (venv) $ export ANDROID_HOME=$HOME/Library/Caches/org.beeware.briefcase/tools/android_sdk/
-    (venv) $ export JAVA_HOME=$HOME/Library/Caches/org.beeware.briefcase/tools/java17/Contents/Home
+    export ANDROID_HOME=$HOME/Library/Caches/org.beeware.briefcase/tools/android_sdk/
+    export JAVA_HOME=$HOME/Library/Caches/org.beeware.briefcase/tools/java17/Contents/Home
     ```
 
     On Linux:
 
     ```console
-    (venv) $ export ANDROID_HOME=$HOME/.cache/briefcase/tools/android_sdk/
-    (venv) $ export JAVA_HOME=$HOME/.cache/briefcase/tools/java17
+    export ANDROID_HOME=$HOME/.cache/briefcase/tools/android_sdk/
+    export JAVA_HOME=$HOME/.cache/briefcase/tools/java17
     ```
 
     On Windows:
@@ -63,26 +63,26 @@ The code is based on Timo Wilken's [flappy-bird-pygame](https://github.com/TimoW
     ```
 
 
-6. Build PyGame CE for mobile platforms:
+7. Build PyGame CE for mobile platforms:
 
     ```console
-    (venv) $ cd ../pygame-ce
-    (venv) $ CIBW_BUILD="cp314-*" cibuildwheel --platform android --archs all
-    (venv) $ CIBW_BUILD="cp314-*" cibuildwheel --platform ios
+    cd ../pygame-ce
+    CIBW_BUILD="cp314-*" cibuildwheel --platform android --archs all
+    CIBW_BUILD="cp314-*" cibuildwheel --platform ios
     ```
 
-7. Link the
+8. Link the PyGame CE wheelhouse into the Flappy Bee project:
 
     ```console
-    (venv) $ cd ../flappy-bee
-    (venv) $ ln -si ../pygame-ce/wheelhouse
+    cd ../flappy-bee
+    ln -si ../pygame-ce/wheelhouse
     ```
 
 8. At this point `ls wheelhouse` should should Android and/or iOS wheels. You can now run Flappy Bee:
 
     ```console
-    (venv) $ briefcase run android
-    (venv) $ briefcase run iOS
+    briefcase run android
+    briefcase run iOS
     ```
 
 ## Playing the game
