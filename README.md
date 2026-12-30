@@ -48,14 +48,14 @@ The code is based on Timo Wilken's [flappy-bird-pygame](https://github.com/TimoW
     (venv) $ export JAVA_HOME=$HOME/Library/Caches/org.beeware.briefcase/tools/java17/Contents/Home
     ```
 
-  On Linux:
+    On Linux:
 
     ```console
     (venv) $ export ANDROID_HOME=$HOME/.cache/briefcase/tools/android_sdk/
     (venv) $ export JAVA_HOME=$HOME/.cache/briefcase/tools/java17
     ```
 
-  On Windows:
+    On Windows:
 
     ```doscon
     (venv) C:\...>set ANDROID_HOME=%LOCALAPPDATA%/BeeWare/briefcase/Cache/tools/android_sdk/
