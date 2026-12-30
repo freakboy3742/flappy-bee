@@ -325,15 +325,21 @@ def main():
 
     images = load_images()
 
-    done = False
-    high_score = -1
-    while not done:
-        done = menu(display_surface, images, high_score)
-        if not done:
-            score = game(display_surface, images)
-            high_score = max(high_score, score)
+    pygame.mixer.music.load(Path(__file__).parent / "music/bumblebee.mp3")
+    pygame.mixer.music.play(loops=-1)
 
-    pygame.quit()
+    try:
+        done = False
+        high_score = -1
+        while not done:
+            done = menu(display_surface, images, high_score)
+            if not done:
+                score = game(display_surface, images)
+                high_score = max(high_score, score)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        pygame.quit()
 
 
 def menu(display_surface, images, high_score):
