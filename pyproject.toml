@@ -27,7 +27,7 @@ requires = [
 ]
 requirement_installer_args = [
     "--pre",
-    "-f", "./wheels",
+    "-f", "./wheelhouse",
 ]
 
 [tool.briefcase.app.flappybee.macOS]
